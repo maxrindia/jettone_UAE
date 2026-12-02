@@ -439,7 +439,7 @@ export default function ContactWithGlobe({
                 >
                   <option value="Investment Partner" className="bg-[#06180F] text-white">Investment Partner</option>
                   <option value="Trading Consultancy" className="bg-[#06180F] text-white">Trading Consultancy</option>
-                  <option value="JBot / Technology" className="bg-[#06180F] text-white">JBot / Technology</option>
+                  <option value="Jbot / Technology" className="bg-[#06180F] text-white">Jbot / Technology</option>
                   <option value="General Enquiry" className="bg-[#06180F] text-white">General Enquiry</option>
                 </select>
               </div>

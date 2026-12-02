@@ -10,7 +10,7 @@ export default function ContactCtaStrip({
   ctaLink = "/contact"
 }) {
   return (
-    <section className="relative w-full border-y border-[#287348]/40 bg-gradient-to-r from-[#06180F] via-[#0A2619] to-[#06180F] backdrop-blur-xl py-6 sm:py-8 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 overflow-hidden">
+    <section className="relative w-full border-y border-[#287348]/40 bg-gradient-to-r from-[#06180F] via-[#0A2619] to-[#06180F] backdrop-blur-xl py-5 sm:py-6 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 overflow-hidden">
       {/* Subtle Ambient Radial Glow */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[180px] bg-[radial-gradient(ellipse_at_center,rgba(245,211,39,0.12)_0%,transparent_70%)] blur-[50px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[140px] bg-[radial-gradient(ellipse_at_center,rgba(0,230,118,0.08)_0%,transparent_70%)] blur-[40px] pointer-events-none" />

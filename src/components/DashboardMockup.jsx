@@ -9,7 +9,7 @@ export default function DashboardMockup() {
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#00E676] animate-pulse" />
           <span className="text-[11px] font-mono font-bold text-white tracking-wider uppercase">
-            JBot Terminal v3.4
+            Jbot Terminal v3.4
           </span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F5D327]/15 text-[#F5D327] border border-[#F5D327]/30">
             Engine Connected

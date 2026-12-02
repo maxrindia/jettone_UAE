@@ -31,9 +31,9 @@ const steps = [
 
 export default function Approach() {
   return (
-    <section className="relative py-10 sm:py-14 2xl:py-20 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="approach">
+    <section className="relative py-6 sm:py-8 2xl:py-12 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="approach">
       {/* Section Header */}
-      <div className="relative z-10 max-w-2xl 2xl:max-w-3xl mb-8 sm:mb-10 2xl:mb-12">
+      <div className="relative z-10 max-w-2xl 2xl:max-w-3xl mb-5 sm:mb-6 2xl:mb-8">
         <motion.span
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

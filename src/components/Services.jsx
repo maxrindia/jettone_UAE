@@ -34,7 +34,7 @@ const services = [
   },
   {
     number: 'Path 03',
-    title: 'JBot Technology',
+    title: 'Jbot Technology',
     accentColor: 'text-[#2DD4BF]',
     accentBadge: 'border-[#2DD4BF]/40 bg-[#2DD4BF]/15 text-[#2DD4BF]',
     accentGlow: 'hover:border-[#2DD4BF]/70',
@@ -42,7 +42,7 @@ const services = [
       'A suite of tools to create, backtest and deploy algorithmic trading strategies with a structured, technology-driven approach.',
     icon: Cpu,
     image: '/images/jbot-mobile-app.jpg',
-    ctaText: 'Discover JBot',
+    ctaText: 'Discover Jbot',
     ctaLink: '#jbot',
     isAnchor: true
   }
@@ -50,9 +50,9 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="relative pt-8 sm:pt-12 2xl:pt-16 pb-12 sm:pb-16 2xl:pb-24 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="services">
+    <section className="relative pt-6 sm:pt-8 2xl:pt-10 pb-6 sm:pb-8 2xl:pb-12 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="services">
       {/* Section Header */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between mb-7 sm:mb-8 2xl:mb-12">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-6 2xl:mb-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

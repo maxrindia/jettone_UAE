@@ -96,7 +96,7 @@ export default function JBotSection() {
     quantTabs.find((t) => t.id === activeQuantTab) || quantTabs[0];
 
   return (
-    <section className="relative py-10 sm:py-14 2xl:py-20 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="jbot">
+    <section className="relative py-6 sm:py-8 2xl:py-12 px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="jbot">
       {/* 2-Column Grid with Perfect Vertical Alignment */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 2xl:gap-16 items-center">
         
@@ -110,7 +110,7 @@ export default function JBotSection() {
         >
           {/* Eyebrow Tag */}
           <span className="text-xs 2xl:text-sm font-semibold tracking-wider uppercase text-[#F5D327] mb-2.5 block">
-            JBot Technology
+            Jbot Technology
           </span>
 
           {/* Heading */}
@@ -120,7 +120,7 @@ export default function JBotSection() {
 
           {/* Subtitle */}
           <p className="font-body text-[#BCE2CD] leading-relaxed mb-6 text-sm md:text-base">
-            Explore JBot, JETTONE’s algorithmic trading technology platform, with supported tools for strategy building, backtesting and systematic trading workflows.
+            Explore Jbot, JETTONE’s algorithmic trading technology platform, with supported tools for strategy building, backtesting and systematic trading workflows.
           </p>
 
           {/* Key Value Highlights with Matching Emerald & Gold Color Pattern */}
@@ -177,7 +177,7 @@ export default function JBotSection() {
                 className="relative overflow-hidden group w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-[#E5B80B] via-[#F5D327] to-[#D9A300] text-[#0B1528] font-body text-sm font-bold rounded-xl transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_4px_18px_rgba(245,211,39,0.38)] hover:shadow-[0_6px_26px_rgba(245,211,39,0.55)] flex items-center justify-center gap-2"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/45 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
-                <span className="relative z-10">Explore JBot</span>
+                <span className="relative z-10">Explore Jbot</span>
                 <Activity className="w-4 h-4 relative z-10 stroke-[2.5]" />
               </Link>
             </motion.div>
@@ -207,7 +207,7 @@ export default function JBotSection() {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#00E676] animate-pulse shadow-[0_0_8px_#00E676]" />
                 <span className="text-xs font-mono font-semibold text-[#F5D327] tracking-wider uppercase ml-1">
-                  JBot Platform
+                  Jbot Platform
                 </span>
               </div>
 
@@ -244,7 +244,7 @@ export default function JBotSection() {
                 <div className="relative w-full h-56 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden mb-4 bg-[#0A2619] border border-[#25633F]/40 shadow-inner">
                   <img
                     src="/images/jbot-mobile-app.jpg"
-                    alt="JBot Mobile Application"
+                    alt="Jbot Mobile Application"
                     className="w-full h-full object-cover object-top opacity-95"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A2619] via-transparent to-transparent opacity-80" />
@@ -406,7 +406,7 @@ export default function JBotSection() {
 
               <div className="flex items-center gap-2 mb-3">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#F5D327]/15 border border-[#F5D327]/30 text-[#F5D327] text-xs font-mono font-bold">
-                  JBot Core Architecture
+                  Jbot Core Architecture
                 </span>
                 <span className="text-xs text-[#00E676] font-mono">v3.4 Platform</span>
               </div>
@@ -416,7 +416,7 @@ export default function JBotSection() {
               </h3>
 
               <p className="font-body text-xs sm:text-sm text-[#BCE2CD] leading-relaxed mb-6">
-                JBot is JETTONE’s proprietary technology framework designed to bridge strategy conception with automated trade execution. Here is a concise overview of how the platform operates:
+                Jbot is JETTONE’s proprietary technology framework designed to bridge strategy conception with automated trade execution. Here is a concise overview of how the platform operates:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -456,7 +456,7 @@ export default function JBotSection() {
                     <span>Custody Security</span>
                   </div>
                   <p className="text-xs text-[#BCE2CD] leading-relaxed">
-                    JBot never holds your funds. Trading capital stays entirely inside your verified broker account.
+                    Jbot never holds your funds. Trading capital stays entirely inside your verified broker account.
                   </p>
                 </div>
               </div>

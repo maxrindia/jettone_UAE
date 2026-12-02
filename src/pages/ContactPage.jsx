@@ -7,7 +7,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contact JETTONE | Dubai Financial Services"
-        description="Get in touch with JETTONE to discuss investment partnerships, trading consultancy or JBot technology — Dubai, UAE."
+        description="Get in touch with JETTONE to discuss investment partnerships, trading consultancy or Jbot technology — Dubai, UAE."
         path="/contact"
       />
       <ContactWithGlobe />

@@ -210,8 +210,8 @@ export default function JBotPage() {
   return (
     <>
       <SEO
-        title="JBot Platform | JETTONE Dubai"
-        description="JBot by JETTONE is an algorithmic trading software platform for strategy formulation, tick backtesting, and automated execution via secure broker APIs."
+        title="Jbot Platform | JETTONE Dubai"
+        description="Jbot by JETTONE is an algorithmic trading software platform for strategy formulation, tick backtesting, and automated execution via secure broker APIs."
         path="/services/jbot"
       />
 
@@ -232,7 +232,7 @@ export default function JBotPage() {
             </h1>
 
             <p className="font-body text-[#BCE2CD] text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
-              <strong className="text-white font-semibold">JBot by JETTONE</strong> is a high-performance algorithmic trading technology platform engineered for strategy formulation, tick backtesting, and systematic order execution.
+              <strong className="text-white font-semibold">Jbot by JETTONE</strong> is a high-performance algorithmic trading technology platform engineered for strategy formulation, tick backtesting, and systematic order execution.
             </p>
 
             <div className="space-y-2 mb-8 text-xs sm:text-sm text-[#D1E7DC] max-w-xl">
@@ -278,7 +278,7 @@ export default function JBotPage() {
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#00E676] shadow-[0_0_8px_#00E676] animate-pulse" />
                   <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                    JBot Core Telemetry
+                    Jbot Core Telemetry
                   </span>
                 </div>
                 <span className="text-[10px] font-mono text-[#00E676] px-2 py-0.5 rounded bg-[#00E676]/15 border border-[#00E676]/30">
@@ -365,7 +365,7 @@ export default function JBotPage() {
             ARCHITECTURAL FOUNDATION
           </span>
           <h2 className="font-headline text-2xl sm:text-4xl font-bold text-white">
-            How JBot Powers Algorithmic Trading
+            How Jbot Powers Algorithmic Trading
           </h2>
           <p className="font-body text-xs sm:text-sm text-[#BCE2CD] mt-2 max-w-xl">
             A comprehensive quantitative software stack combining visual formulation, deep tick historical replay, and zero-custody broker execution.
@@ -677,7 +677,7 @@ export default function JBotPage() {
                 Technology Platform Disclosure
               </h4>
               <p className="text-xs sm:text-sm text-[#D1E7DC] leading-relaxed">
-                JBot is a proprietary quantitative software technology platform developed by JETTONE. JBot is not a broker, custodian, or financial asset holder. JBot does not take deposits or custody client funds. All order routing occurs directly inside client accounts with third-party verified brokers. Simulated historical performance does not guarantee future results.
+                Jbot is a proprietary quantitative software technology platform developed by JETTONE. Jbot is not a broker, custodian, or financial asset holder. Jbot does not take deposits or custody client funds. All order routing occurs directly inside client accounts with third-party verified brokers. Simulated historical performance does not guarantee future results.
               </p>
             </div>
           </div>
@@ -686,7 +686,7 @@ export default function JBotPage() {
 
       {/* 5. Edge-to-Edge Connect With Us CTA Strip */}
       <ContactCtaStrip
-        title="Interested in JBot Algorithmic Technology?"
+        title="Interested in Jbot Algorithmic Technology?"
         subtext="Schedule an in-depth platform walkthrough and technical consultation with our quantitative engineering team."
         ctaText="Request Walkthrough →"
         ctaLink="/contact"

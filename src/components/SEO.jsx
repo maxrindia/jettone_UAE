@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 export default function SEO({ title, description, path = '', keywords }) {
   const pageTitle = title.includes('JETTONE') ? title : `${title} | JETTONE`;
   const canonicalUrl = `https://jettone.ai${path}`;
-  const defaultKeywords = 'JETTONE, Dubai financial services, investment partnership, trading consultancy, algorithmic trading, JBot, market analysis, forex trading Dubai, gold trading Dubai, quantitative strategies';
+  const defaultKeywords = 'JETTONE, Dubai financial services, investment partnership, trading consultancy, algorithmic trading, Jbot, market analysis, forex trading Dubai, gold trading Dubai, quantitative strategies';
 
   return (
     <Helmet>

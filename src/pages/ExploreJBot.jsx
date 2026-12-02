@@ -44,7 +44,7 @@ const expandedFeatures = [
     icon: Network,
     name: 'Broker Integration',
     description:
-      'Engineered to interface seamlessly with approved broker endpoints and execution venues. Through standardized API protocol wrappers, JBot communicates order state, fills, cancellations, and account balance telemetry securely.',
+      'Engineered to interface seamlessly with approved broker endpoints and execution venues. Through standardized API protocol wrappers, Jbot communicates order state, fills, cancellations, and account balance telemetry securely.',
     techDetail: 'Standardized REST and WebSocket protocol adaptors with encrypted token management'
   },
   {
@@ -60,8 +60,8 @@ export default function ExploreJBot() {
   return (
     <>
       <SEO
-        title="JBot Features & Capabilities | JETTONE Algorithmic Trading"
-        description="Explore JBot's strategy builder, backtesting engine, automated execution and monitoring tools — JETTONE intelligent trading technology."
+        title="Jbot Features & Capabilities | JETTONE Algorithmic Trading"
+        description="Explore Jbot's strategy builder, backtesting engine, automated execution and monitoring tools — JETTONE intelligent trading technology."
         path="/explore-jbot"
       />
 
@@ -76,7 +76,7 @@ export default function ExploreJBot() {
             <span className="text-[#F5D327] block mt-1">Smarter Strategies.</span>
           </h1>
           <p className="font-body text-[#BCE2CD] text-base sm:text-lg leading-relaxed max-w-2xl">
-            A deep-dive into the architectural components, execution engines, and algorithmic modules of JBot by JETTONE.
+            A deep-dive into the architectural components, execution engines, and algorithmic modules of Jbot by JETTONE.
           </p>
         </div>
       </section>
@@ -187,7 +187,7 @@ export default function ExploreJBot() {
             Supported Integrations
           </h2>
           <p className="font-body text-xs sm:text-sm text-[#BCE2CD]">
-            JBot is designed to work with supported broker connections. Verify current integrations at <span className="text-[#F5D327] font-mono">jbot.jettone.ai</span>.
+            Jbot is designed to work with supported broker connections. Verify current integrations at <span className="text-[#F5D327] font-mono">jbot.jettone.ai</span>.
           </p>
         </div>
 
@@ -219,7 +219,7 @@ export default function ExploreJBot() {
                 Technology Notice
               </h4>
               <p className="text-xs sm:text-sm text-[#D1E7DC] leading-relaxed">
-                JBot is a technology platform. It does not guarantee trading profits. Algorithmic trading involves significant risk. All displayed data is illustrative and does not represent live trading results.
+                Jbot is a technology platform. It does not guarantee trading profits. Algorithmic trading involves significant risk. All displayed data is illustrative and does not represent live trading results.
               </p>
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function ExploreJBot() {
 
       {/* 5. Edge-to-Edge CTA */}
       <ContactCtaStrip
-        title="Ready to Build With JBot?"
+        title="Ready to Build With Jbot?"
         subtext="Get in touch with our Dubai technology desk to schedule a direct system walkthrough."
         ctaText="Get Started →"
         ctaLink="/contact"

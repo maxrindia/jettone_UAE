@@ -314,14 +314,14 @@ const markets = [
 
 export default function Markets() {
   return (
-    <section className="relative py-10 sm:py-14 2xl:py-20 bg-transparent px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 w-full" id="markets">
+    <section className="relative py-6 sm:py-8 2xl:py-12 bg-transparent px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 w-full" id="markets">
       {/* Soft Ambient Radial Accents */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-[radial-gradient(ellipse_at_center,rgba(0,230,118,0.12)_0%,transparent_70%)] blur-[80px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto">
 
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 sm:mb-8 2xl:mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-6 2xl:mb-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}

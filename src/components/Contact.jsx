@@ -73,7 +73,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-10 sm:py-14 2xl:py-20 bg-transparent px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="contact">
+    <section className="py-6 sm:py-8 2xl:py-12 bg-transparent px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1640px] [@media(min-width:2000px)]:max-w-[1880px] mx-auto w-full" id="contact">
       {/* 
         Card container with NO overflow:hidden per rule:
         "overflow: hidden — FORBIDDEN on: Card containers (clips buttons at 110%+ zoom), Form containers"

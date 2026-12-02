@@ -28,6 +28,22 @@ function YoutubeIcon({ className = "w-4 h-4" }) {
   );
 }
 
+function LinkedinIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </svg>
+  );
+}
+
+function XIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </svg>
+  );
+}
+
 export default function Footer() {
   const location = useLocation();
 
@@ -75,7 +91,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links Column */}
-          <div className="lg:col-span-3 sm:col-span-1 flex flex-col gap-3">
+          <div className="lg:col-span-2 sm:col-span-1 flex flex-col gap-3">
             <span className="font-headline font-semibold text-white tracking-wider text-xs uppercase">
               Quick Links
             </span>
@@ -99,7 +115,7 @@ export default function Footer() {
                 onClick={(e) => handleFooterLinkClick(e, '#jbot')}
                 className="hover:text-[#F5D327] transition-colors"
               >
-                JBot
+                Jbot
               </a>
               <Link
                 to="/insights"
@@ -126,15 +142,15 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Social Media Column (Instagram, Facebook, YouTube) */}
-          <div className="lg:col-span-2 sm:col-span-2 flex flex-col gap-3">
+          {/* Social Media Column (Instagram, Facebook, YouTube, LinkedIn, X) */}
+          <div className="lg:col-span-3 sm:col-span-2 flex flex-col gap-3">
             <span className="font-headline font-semibold text-white tracking-wider text-xs uppercase">
               Follow Us
             </span>
             <p className="font-body text-xs text-[#88A896] leading-relaxed">
               Stay connected across our official media channels.
             </p>
-            <div className="flex items-center gap-2.5 pt-1">
+            <div className="flex flex-nowrap items-center gap-2 pt-1">
               <a
                 href="https://www.instagram.com/jettoneofficial/"
                 target="_blank"
@@ -147,7 +163,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://www.facebook.com/people/Jettone/61584666157046/"
+                href="https://www.facebook.com/profile.php?id=61584666157046"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -166,6 +182,28 @@ export default function Footer() {
                 className="w-9 h-9 rounded-xl bg-[#0F3524]/80 border border-[#287348]/60 flex items-center justify-center text-[#BCE2CD] hover:text-[#F5D327] hover:border-[#F5D327]/60 hover:shadow-[0_0_14px_rgba(245,211,39,0.25)] hover:scale-105 transition-all"
               >
                 <YoutubeIcon className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/109018244/admin/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="Follow JETTONE on LinkedIn"
+                className="w-9 h-9 rounded-xl bg-[#0F3524]/80 border border-[#287348]/60 flex items-center justify-center text-[#BCE2CD] hover:text-[#F5D327] hover:border-[#F5D327]/60 hover:shadow-[0_0_14px_rgba(245,211,39,0.25)] hover:scale-105 transition-all"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://x.com/jettoneofficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
+                title="Follow JETTONE on X"
+                className="w-9 h-9 rounded-xl bg-[#0F3524]/80 border border-[#287348]/60 flex items-center justify-center text-[#BCE2CD] hover:text-[#F5D327] hover:border-[#F5D327]/60 hover:shadow-[0_0_14px_rgba(245,211,39,0.25)] hover:scale-105 transition-all"
+              >
+                <XIcon className="w-4 h-4" />
               </a>
             </div>
           </div>

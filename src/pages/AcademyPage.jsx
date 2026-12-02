@@ -154,7 +154,7 @@ const tutors = [
   {
     id: 'tutor-1',
     name: 'Vikash',
-    designation: 'Stock Market Expert (NISM VIII)',
+    designation: 'Forex & Stock Market Expert (NISM VIII)',
     image: '/images/tutors/vikash.png'
   },
   {
@@ -275,7 +275,7 @@ export default function AcademyPage() {
       {/* =====================================================================
           1. ACADEMY HERO (CENTER-ALIGNED + DYNAMIC 3-IMAGE BACKGROUND)
          ===================================================================== */}
-      <section className="relative min-h-[480px] sm:min-h-[540px] lg:min-h-[calc(100dvh-240px)] flex flex-col justify-center pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden">
+      <section className="relative min-h-[420px] sm:min-h-[460px] lg:min-h-[calc(100dvh-280px)] flex flex-col justify-center pt-8 sm:pt-12 pb-8 sm:pb-10 px-4 sm:px-6 overflow-hidden">
         {/* Dynamic Rotating 3-Image Background with seamless bottom fade */}
         <div
           className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
@@ -312,7 +312,7 @@ export default function AcademyPage() {
           >
             MASTER THE MARKETS.
             <br />
-            BUILD YOUR KNOWLEDGE.
+            BUILD YOUR KNOW<span className="bg-gradient-to-r from-[#FFF1B8] via-[#E7C65B] to-[#B8860B] bg-clip-text text-transparent">LEDGE</span>.
           </motion.h1>
 
           <motion.p
@@ -368,7 +368,7 @@ export default function AcademyPage() {
       {/* =====================================================================
           2. ABOUT JETTONE ACADEMY (3-COLUMN CENTERED GLASS STRIP)
          ===================================================================== */}
-      <section id="about-academy" className={`relative py-6 sm:py-8 2xl:py-10 ${SITE_CONTAINER}`}>
+      <section id="about-academy" className={`relative py-4 sm:py-5 2xl:py-6 ${SITE_CONTAINER}`}>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -403,14 +403,14 @@ export default function AcademyPage() {
       {/* =====================================================================
           3. MEET OUR TUTORS (EXACTLY TWO EMPTY TUTOR CARDS, CENTER-ALIGNED)
          ===================================================================== */}
-      <section id="tutors" className={`relative py-12 sm:py-16 2xl:py-20 ${SITE_CONTAINER}`}>
+      <section id="tutors" className={`relative py-6 sm:py-8 2xl:py-10 ${SITE_CONTAINER}`}>
         <div className="w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5 }}
-            className="mb-8 sm:mb-10 2xl:mb-12"
+            className="mb-5 sm:mb-7 2xl:mb-8"
           >
             <h2 className="font-serif text-2xl sm:text-4xl 2xl:text-5xl font-bold text-[#F4F7F6] mb-2.5">
               Our Tutors
@@ -429,28 +429,20 @@ export default function AcademyPage() {
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.45, delay: index * 0.1 }}
                 whileHover={{ y: -4 }}
-                className="w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#DDF3EB] via-[#ECF9F4] to-[#FFFFFF] border border-[#55CDB3]/50 shadow-[0_18px_42px_rgba(0,0,0,0.45)] flex flex-col items-center text-center"
+                className="academy-tutor-card relative w-full aspect-[3/4] overflow-hidden"
               >
-                {/* Exact 3:4 Portrait Photo Area matching 768x1024 image size */}
-                <div className="w-full p-3.5 pb-0">
-                  <div className="w-full aspect-[3/4] rounded-xl border border-[#55CDB3]/55 bg-gradient-to-b from-[#E5F7F1] to-white/90 pt-2 flex items-end justify-center overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-                    <img
-                      src={tutor.image}
-                      alt={tutor.name}
-                      style={{
-                        filter:
-                          'drop-shadow(0 0 2px rgba(255,255,255,0.95)) drop-shadow(0 6px 14px rgba(17,105,85,0.22))'
-                      }}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
+                <img
+                  src={tutor.image}
+                  alt={tutor.name}
+                  className="w-full h-full object-cover object-top"
+                />
 
-                <div className="w-full px-4 py-4 mt-3 border-t border-[#55CDB3]/25 bg-white/85">
-                  <h3 className="font-headline text-lg sm:text-xl font-bold text-[#081C16] mb-0.5">
+                {/* Name and role inside the bottom of the photo */}
+                <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-14 bg-gradient-to-t from-[#06140E]/90 via-[#06140E]/55 to-transparent text-center">
+                  <h3 className="font-headline text-lg sm:text-xl font-bold text-[#E7C65B] mb-0.5">
                     {tutor.name}
                   </h3>
-                  <p className="font-body text-xs sm:text-sm text-[#116955] font-semibold">
+                  <p className="font-body text-xs sm:text-sm text-[#F4F7F6] font-medium">
                     {tutor.designation}
                   </p>
                 </div>
@@ -463,14 +455,14 @@ export default function AcademyPage() {
       {/* =====================================================================
           4. TRADING LEARNING CATEGORIES (6 CENTERED CARDS)
          ===================================================================== */}
-      <section id="curriculum" className={`relative py-12 sm:py-16 2xl:py-20 ${SITE_CONTAINER}`}>
+      <section id="curriculum" className={`relative py-6 sm:py-8 2xl:py-10 ${SITE_CONTAINER}`}>
         <div className="w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5 }}
-            className="mb-8 sm:mb-10 2xl:mb-12"
+            className="mb-5 sm:mb-7 2xl:mb-8"
           >
             <h2 className="font-serif text-2xl sm:text-4xl 2xl:text-5xl font-bold text-[#F4F7F6] mb-2.5">
               Explore the World of Trading
@@ -511,14 +503,14 @@ export default function AcademyPage() {
       {/* =====================================================================
           5. TRADES FUNDAMENTALS (EXACTLY TWO EMPTY 16:9 CARDS, CENTERED)
          ===================================================================== */}
-      <section id="sample-videos" className={`relative py-12 sm:py-16 2xl:py-20 ${SITE_CONTAINER}`}>
+      <section id="sample-videos" className={`relative py-6 sm:py-8 2xl:py-10 ${SITE_CONTAINER}`}>
         <div className="w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5 }}
-            className="mb-8 sm:mb-10 2xl:mb-12"
+            className="mb-5 sm:mb-7 2xl:mb-8"
           >
             <h2 className="font-serif text-2xl sm:text-4xl 2xl:text-5xl font-bold text-[#F4F7F6] mb-2.5">
               Learn From Our Expert
@@ -567,7 +559,7 @@ export default function AcademyPage() {
       {/* =====================================================================
           6. CONTINUE LEARNING CTA (CENTERED BUTTON ONLY)
          ===================================================================== */}
-      <section id="continue-learning" className={`relative py-4 sm:py-6 ${SITE_CONTAINER}`}>
+      <section id="continue-learning" className={`relative py-3 sm:py-4 ${SITE_CONTAINER}`}>
         <div className="w-full flex justify-center">
           <button
             type="button"
@@ -582,9 +574,9 @@ export default function AcademyPage() {
       {/* =====================================================================
           7. FAQ ACCORDION (CENTERED HEADING, CLEAN STACK)
          ===================================================================== */}
-      <section id="faq" className={`relative py-12 sm:py-16 pb-16 sm:pb-24 ${SITE_CONTAINER}`}>
+      <section id="faq" className={`relative py-6 sm:py-8 pb-10 sm:pb-12 ${SITE_CONTAINER}`}>
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8 sm:mb-10">
+          <div className="text-center mb-5 sm:mb-7">
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#F4F7F6]">
               Frequently Asked Questions
             </h2>
