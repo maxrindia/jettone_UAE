@@ -5,12 +5,12 @@ import {
   GraduationCap,
   Layers,
   Target,
-  Play,
-  Clock,
   Plus,
   ShieldCheck,
   Brain,
-  Coins
+  Coins,
+  ChevronDown,
+  X
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import './AcademyPage.css';
@@ -165,21 +165,36 @@ const tutors = [
   }
 ];
 
-// Exactly TWO sample video cards with empty 16:9 thumbnail placeholders
-const sampleVideos = [
-  {
-    id: 'video-1',
-    titlePlaceholder: 'Video Title Placeholder',
-    descriptionPlaceholder: 'Lesson description placeholder.',
-    durationPlaceholder: 'Duration Placeholder'
-  },
-  {
-    id: 'video-2',
-    titlePlaceholder: 'Video Title Placeholder',
-    descriptionPlaceholder: 'Lesson description placeholder.',
-    durationPlaceholder: 'Duration Placeholder'
-  }
-];
+const expertCourse = {
+  title: 'Trading for Beginners',
+  tutorName: 'Dhinesh Kumar',
+  tutorImage: '/images/tutors/dhinesh-kumar.png',
+  bannerImage: '/images/academy-trading-fundamentals-banner.jpg',
+  description:
+    'Class and build your trading knowledge from the basics. Learn, practice and grow with confidence.',
+  classes: [
+    {
+      id: 'class-01',
+      serial: '01',
+      title: 'Day 1 — Trading for Beginners',
+      duration: '16:48',
+      videoId: '7Wve6eQ1EAs',
+      clipPreview: 'https://img.youtube.com/vi/7Wve6eQ1EAs/mq2.jpg',
+      embedUrl:
+        'https://www.youtube-nocookie.com/embed/7Wve6eQ1EAs?autoplay=1&controls=1&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&fs=1'
+    },
+    {
+      id: 'class-02',
+      serial: '02',
+      title: 'Day 2 — Trading for Beginners',
+      duration: '27:23',
+      videoId: '3xfgBOv2iUs',
+      clipPreview: 'https://img.youtube.com/vi/3xfgBOv2iUs/mq2.jpg',
+      embedUrl:
+        'https://www.youtube-nocookie.com/embed/3xfgBOv2iUs?autoplay=1&controls=1&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&fs=1'
+    }
+  ]
+};
 
 const faqItems = [
   {
@@ -252,6 +267,8 @@ const SITE_CONTAINER =
 export default function AcademyPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState(-1);
   const [heroBgIndex, setHeroBgIndex] = useState(0);
+  const [isCourseOpen, setIsCourseOpen] = useState(true);
+  const [activeVideo, setActiveVideo] = useState(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -259,6 +276,15 @@ export default function AcademyPage() {
     }, 5000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (!activeVideo) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeVideo]);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex((prev) => (prev === index ? -1 : index));
@@ -501,59 +527,168 @@ export default function AcademyPage() {
       </section>
 
       {/* =====================================================================
-          5. TRADES FUNDAMENTALS (EXACTLY TWO EMPTY 16:9 CARDS, CENTERED)
+          5. LEARN FROM OUR EXPERT (ACCORDION + BANNER + ALL CLASSES)
          ===================================================================== */}
       <section id="sample-videos" className={`relative py-6 sm:py-8 2xl:py-10 ${SITE_CONTAINER}`}>
-        <div className="w-full text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5 }}
-            className="mb-5 sm:mb-7 2xl:mb-8"
-          >
+        <div className="w-full">
+          {/* Section Header */}
+          <div className="text-center mb-5 sm:mb-7 2xl:mb-8">
             <h2 className="font-serif text-2xl sm:text-4xl 2xl:text-5xl font-bold text-[#F4F7F6] mb-2.5">
-              Learn From Our Expert
+              Learn From Our <span className="text-[#E7C65B]">Expert</span>
             </h2>
             <p className="font-body text-xs sm:text-sm 2xl:text-base text-[#9FB8B1] max-w-xl mx-auto">
               Get an introduction to trading concepts through our sample educational video sessions.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {sampleVideos.map((video, index) => (
-              <motion.div
-                key={video.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -3 }}
-                className="academy-glass-card rounded-2xl p-5 sm:p-6 2xl:p-7 flex flex-col items-center text-center justify-between"
-              >
-                {/* Empty 16:9 Video Thumbnail Placeholder with Center Play Icon */}
-                <div className="w-full aspect-video rounded-xl bg-[#070E0D] border border-[#55CDB3]/20 flex items-center justify-center mb-5">
-                  <div className="w-14 h-14 rounded-full border border-white/30 bg-[#0E1E1A]/90 flex items-center justify-center text-[#F4F7F6]">
-                    <Play className="w-5 h-5 ml-0.5 fill-current" />
-                  </div>
+          {/* Course card: opening it reveals the overview and each lesson as its own card. */}
+          <div className="max-w-4xl mx-auto">
+            <button
+              type="button"
+              onClick={() => setIsCourseOpen((prev) => !prev)}
+              aria-expanded={isCourseOpen}
+              aria-controls="trading-for-beginners-lessons"
+              className="w-full rounded-2xl border border-[#E7C65B]/35 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4 bg-[#09221C]/95 hover:bg-[#0C2922] transition-colors cursor-pointer text-left"
+            >
+              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#E7C65B]/50 bg-[#0C2922] shrink-0">
+                  <img
+                    src={expertCourse.tutorImage}
+                    alt={expertCourse.tutorName}
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
+                <h3 className="font-serif text-base sm:text-xl font-bold text-[#F4F7F6] truncate">
+                  {expertCourse.title}
+                </h3>
+              </div>
 
-                <div className="flex flex-col items-center">
-                  <h3 className="font-headline text-base sm:text-lg 2xl:text-xl font-semibold text-[#F4F7F6] mb-1.5">
-                    {video.titlePlaceholder}
-                  </h3>
-                  <p className="font-body text-xs sm:text-sm text-[#9FB8B1] mb-3.5">
-                    {video.descriptionPlaceholder}
-                  </p>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F5D327]">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{video.durationPlaceholder}</span>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="font-body text-xs sm:text-sm text-[#D6E4DF] italic">
+                  {expertCourse.tutorName}
+                </span>
+                <span className="h-5 w-px bg-[#E7C65B]/25" aria-hidden="true" />
+                <span className="w-8 h-8 rounded-lg border border-[#E7C65B]/35 bg-[#071C17] flex items-center justify-center text-[#E7C65B]">
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      isCourseOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </div>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isCourseOpen && (
+                <motion.div
+                  id="trading-for-beginners-lessons"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: 'easeInOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-3 sm:mt-4 rounded-2xl border border-[#E7C65B]/25 bg-[#071C17]/90 p-4 sm:p-6">
+                    <div className="w-full rounded-xl overflow-hidden border border-[#E7C65B]/25 bg-[#06140E]">
+                      <img
+                        src={expertCourse.bannerImage}
+                        alt={expertCourse.title}
+                        className="w-full h-auto block"
+                      />
+                    </div>
+
+                    <p className="font-body text-xs sm:text-sm text-[#D6E4DF] leading-relaxed mt-4 text-left">
+                      {expertCourse.description}
+                    </p>
+
+                    <div className="mt-4">
+                      <h4 className="font-serif text-base sm:text-lg font-semibold text-[#F4F7F6] mb-3 text-left">
+                        All Classes
+                      </h4>
+
+                      <div className="flex flex-col gap-2.5">
+                        {expertCourse.classes.map((cls) => (
+                          <button
+                            key={cls.id}
+                            type="button"
+                            onClick={() => setActiveVideo(cls)}
+                            className="w-full px-4 sm:px-5 py-3.5 rounded-xl border border-[#287348]/50 bg-[#081F19]/85 hover:border-[#E7C65B]/60 hover:bg-[#0B2820] transition-colors flex items-center gap-3 sm:gap-4 text-left cursor-pointer group"
+                          >
+                            {/* Serial Number */}
+                            <span className="font-mono text-xs sm:text-sm font-bold text-[#E7C65B] shrink-0 w-6">
+                              {cls.serial}
+                            </span>
+
+                            {/* Random Video Frame Preview (no poster thumbnail, no play icon) */}
+                            <div className="w-24 sm:w-32 aspect-video rounded-lg overflow-hidden border border-[#E7C65B]/25 bg-[#06140E] shrink-0">
+                              <img
+                                src={cls.clipPreview}
+                                alt={cls.title}
+                                loading="lazy"
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+
+                            {/* Class Title */}
+                            <span className="flex-1 min-w-0 font-headline text-xs sm:text-base font-semibold text-[#F4F7F6] group-hover:text-[#E7C65B] transition-colors truncate">
+                              {cls.title}
+                            </span>
+
+                            {/* Duration */}
+                            <span className="font-mono text-xs sm:text-sm text-[#B8D0C9] shrink-0">
+                              {cls.duration}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
+
+        {/* Centred desktop-sized lesson player with an unobtrusive YouTube embed. */}
+        <AnimatePresence>
+          {activeVideo && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setActiveVideo(null)}
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video player"
+                className="fixed top-4 right-4 z-[60] w-10 h-10 rounded-full bg-black/70 border border-white/25 text-white hover:border-[#E7C65B] hover:text-[#E7C65B] flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-[92vw] sm:w-[78vw] lg:w-[62vw] xl:w-[54.5vw] max-h-[72vh] aspect-video bg-black overflow-hidden"
+              >
+                <iframe
+                  src={activeVideo.embedUrl}
+                  title={activeVideo.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="w-full h-full border-0"
+                />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* =====================================================================
