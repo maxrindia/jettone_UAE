@@ -176,7 +176,7 @@ const expertCourse = {
     {
       id: 'class-01',
       serial: '01',
-      title: 'Day 1 — Trading for Beginners',
+      title: 'Day 1 — Introduction',
       duration: '16:48',
       videoId: '7Wve6eQ1EAs',
       clipPreview: 'https://img.youtube.com/vi/7Wve6eQ1EAs/mq2.jpg',
@@ -186,7 +186,7 @@ const expertCourse = {
     {
       id: 'class-02',
       serial: '02',
-      title: 'Day 2 — Trading for Beginners',
+      title: 'Day 2 — Technical Analysis',
       duration: '27:23',
       videoId: '3xfgBOv2iUs',
       clipPreview: 'https://img.youtube.com/vi/3xfgBOv2iUs/mq2.jpg',
@@ -338,7 +338,7 @@ export default function AcademyPage() {
           >
             MASTER THE MARKETS.
             <br />
-            BUILD YOUR KNOW<span className="bg-gradient-to-r from-[#FFF1B8] via-[#E7C65B] to-[#B8860B] bg-clip-text text-transparent">LEDGE</span>.
+            BUILD YOUR KNOWL<span className="bg-gradient-to-r from-[#FFF1B8] via-[#E7C65B] to-[#B8860B] bg-clip-text text-transparent">EDGE</span>.
           </motion.h1>
 
           <motion.p
@@ -550,24 +550,24 @@ export default function AcademyPage() {
               aria-controls="trading-for-beginners-lessons"
               className="w-full rounded-2xl border border-[#E7C65B]/35 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4 bg-[#09221C]/95 hover:bg-[#0C2922] transition-colors cursor-pointer text-left"
             >
-              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#E7C65B]/50 bg-[#0C2922] shrink-0">
+              <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#E7C65B]/50 bg-[#0C2922] shrink-0">
                   <img
                     src={expertCourse.tutorImage}
                     alt={expertCourse.tutorName}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
-                <h3 className="font-serif text-base sm:text-xl font-bold text-[#F4F7F6] truncate">
+                <h3 className="font-serif text-sm leading-tight sm:text-xl font-bold text-[#F4F7F6] whitespace-nowrap">
                   {expertCourse.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="font-body text-xs sm:text-sm text-[#D6E4DF] italic">
+              <div className="flex items-center gap-0 sm:gap-3 shrink-0">
+                <span className="hidden sm:inline font-body text-xs sm:text-sm text-[#D6E4DF] italic">
                   {expertCourse.tutorName}
                 </span>
-                <span className="h-5 w-px bg-[#E7C65B]/25" aria-hidden="true" />
+                <span className="hidden sm:block h-5 w-px bg-[#E7C65B]/25" aria-hidden="true" />
                 <span className="w-8 h-8 rounded-lg border border-[#E7C65B]/35 bg-[#071C17] flex items-center justify-center text-[#E7C65B]">
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-200 ${
@@ -612,15 +612,15 @@ export default function AcademyPage() {
                             key={cls.id}
                             type="button"
                             onClick={() => setActiveVideo(cls)}
-                            className="w-full px-4 sm:px-5 py-3.5 rounded-xl border border-[#287348]/50 bg-[#081F19]/85 hover:border-[#E7C65B]/60 hover:bg-[#0B2820] transition-colors flex items-center gap-3 sm:gap-4 text-left cursor-pointer group"
+                            className="w-full px-3 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-[#287348]/50 bg-[#081F19]/85 hover:border-[#E7C65B]/60 hover:bg-[#0B2820] transition-colors flex items-center gap-2.5 sm:gap-4 text-left cursor-pointer group"
                           >
                             {/* Serial Number */}
-                            <span className="font-mono text-xs sm:text-sm font-bold text-[#E7C65B] shrink-0 w-6">
+                            <span className="font-mono text-[11px] sm:text-sm font-bold text-[#E7C65B] shrink-0 w-5 sm:w-6">
                               {cls.serial}
                             </span>
 
                             {/* Random Video Frame Preview (no poster thumbnail, no play icon) */}
-                            <div className="w-24 sm:w-32 aspect-video rounded-lg overflow-hidden border border-[#E7C65B]/25 bg-[#06140E] shrink-0">
+                            <div className="w-20 sm:w-32 aspect-video rounded-lg overflow-hidden border border-[#E7C65B]/25 bg-[#06140E] shrink-0">
                               <img
                                 src={cls.clipPreview}
                                 alt={cls.title}
@@ -630,12 +630,12 @@ export default function AcademyPage() {
                             </div>
 
                             {/* Class Title */}
-                            <span className="flex-1 min-w-0 font-headline text-xs sm:text-base font-semibold text-[#F4F7F6] group-hover:text-[#E7C65B] transition-colors truncate">
+                            <span className="flex-1 min-w-0 font-headline text-xs sm:text-base font-semibold text-[#F4F7F6] group-hover:text-[#E7C65B] transition-colors leading-snug whitespace-normal">
                               {cls.title}
                             </span>
 
                             {/* Duration */}
-                            <span className="font-mono text-xs sm:text-sm text-[#B8D0C9] shrink-0">
+                            <span className="font-mono text-[11px] sm:text-sm text-[#B8D0C9] shrink-0">
                               {cls.duration}
                             </span>
                           </button>
