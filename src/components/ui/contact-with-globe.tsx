@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import {
   ArrowRight,
   Mail,
-  Phone,
   MessageSquare,
   MapPin,
   ShieldCheck,
@@ -29,15 +28,9 @@ export const JETTONE_CONTACT_LINKS = [
     subtext: "Location",
   },
   {
-    icon: Phone,
-    label: "+971 (0)4 389 3999",
-    href: "tel:+97143893999",
-    subtext: "Direct Executive Line",
-  },
-  {
     icon: Mail,
-    label: "info@dwtc.com",
-    href: "mailto:info@dwtc.com",
+    label: "jettone.uae@gmail.com",
+    href: "mailto:jettone.uae@gmail.com",
     subtext: "Official Direct Inquiries",
   },
 ];
@@ -102,13 +95,13 @@ export default function ContactWithGlobe({
     company: "",
     email: "",
     phone: "",
-    enquiryType: "General Enquiry",
     message: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   // Field validation: Name is required, Phone is REQUIRED, Email & Message are OPTIONAL
   const validate = (field: string, val: string) => {
@@ -148,42 +141,111 @@ export default function ContactWithGlobe({
     if (Object.values(newErrors).some(Boolean)) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
+    setSubmitted(false);
 
     try {
-      // Send real-time notification to info@dwtc.com via FormSubmit AJAX service
-      await fetch("https://formsubmit.co/ajax/info@dwtc.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `New JETTONE Contact Enquiry from ${formData.name}`,
-          _replyto: formData.email || undefined,
-          "Full Name": formData.name,
-          "Phone Number": formData.phone,
-          "Email Address": formData.email || "Not Provided",
-          "Company / Entity": formData.company || "Not Provided",
-          "Enquiry Category": formData.enquiryType,
-          "Message": formData.message || "No message provided",
-        }),
-      });
-    } catch (err) {
-      console.warn("Notification dispatch notice:", err);
-    } finally {
-      setIsSubmitting(false);
+      const fetchWithTimeout = async (url: string, options: RequestInit) => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      };
+
+      // 1. Primary: Resend via Vercel Serverless Function (/api/contact)
+      let delivered = false;
+      let fallbackReason = "";
+
+      try {
+        const apiRes = await fetchWithTimeout("/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            phone: formData.phone.trim(),
+            email: formData.email.trim(),
+            company: formData.company.trim(),
+            message: formData.message.trim(),
+          }),
+        });
+
+        const contentType = apiRes.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+          const apiData = await apiRes.json().catch(() => ({}));
+          if (apiRes.ok && apiData.ok) {
+            delivered = true;
+          } else if (apiRes.status !== 503 && apiRes.status !== 404) {
+            fallbackReason = apiData.error || "Email dispatch failed.";
+          }
+        }
+      } catch {
+        // Ignore and try fallback below if /api/contact is unavailable (e.g. local Vite dev)
+      }
+
+      // 2. Fallback: FormSubmit AJAX if /api/contact is not configured or unavailable
+      if (!delivered) {
+        const fsRes = await fetchWithTimeout(
+          "https://formsubmit.co/ajax/jettone.uae@gmail.com",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              _subject: `New JETTONE Contact Enquiry from ${formData.name}`,
+              _captcha: "false",
+              _template: "table",
+              ...(formData.email.trim() ? { _replyto: formData.email.trim() } : {}),
+              "Full Name": formData.name,
+              "Phone Number": formData.phone,
+              "Email Address": formData.email || "Not Provided",
+              "Company / Entity": formData.company || "Not Provided",
+              Message: formData.message || "No message provided",
+            }),
+          }
+        );
+
+        const fsData = await fsRes.json().catch(() => ({}));
+        const fsSuccess =
+          fsRes.ok && (fsData.success === "true" || fsData.success === true);
+
+        if (!fsSuccess) {
+          throw new Error(
+            fallbackReason ||
+              fsData.message ||
+              "Unable to send your enquiry right now. Please try again or email jettone.uae@gmail.com directly."
+          );
+        }
+      }
+
       setSubmitted(true);
       setFormData({
         name: "",
         company: "",
         email: "",
         phone: "",
-        enquiryType: "General Enquiry",
         message: "",
       });
       setErrors({});
       setTouched({});
       setTimeout(() => setSubmitted(false), 8000);
+    } catch (err) {
+      const isTimeout = err instanceof Error && err.name === "AbortError";
+      const message = isTimeout
+        ? "Request timed out. Please try again or email jettone.uae@gmail.com directly."
+        : err instanceof Error
+          ? err.message
+          : "Unable to send your enquiry right now. Please email jettone.uae@gmail.com directly.";
+      setSubmitError(message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -427,23 +489,6 @@ export default function ContactWithGlobe({
                 </div>
               </div>
 
-              {/* Enquiry Category */}
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#A8D3BA]">
-                  Enquiry Category
-                </label>
-                <select
-                  value={formData.enquiryType}
-                  onChange={(e) => handleChange("enquiryType", e.target.value)}
-                  className="w-full bg-[#06180F]/90 border border-[#25633F]/60 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-[#00E676] focus:ring-1 focus:ring-[#00E676]/30 transition-all duration-200 cursor-pointer"
-                >
-                  <option value="Investment Partner" className="bg-[#06180F] text-white">Investment Partner</option>
-                  <option value="Trading Consultancy" className="bg-[#06180F] text-white">Trading Consultancy</option>
-                  <option value="Jbot / Technology" className="bg-[#06180F] text-white">Jbot / Technology</option>
-                  <option value="General Enquiry" className="bg-[#06180F] text-white">General Enquiry</option>
-                </select>
-              </div>
-
               {/* Message (OPTIONAL as requested) */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-[#A8D3BA]">
@@ -489,8 +534,32 @@ export default function ContactWithGlobe({
                   >
                     <div className="flex items-center gap-2.5">
                       <CheckCircle2 className="w-5 h-5 text-[#00E676] shrink-0" />
-                      <span>Your enquiry has been received and dispatched to <strong>info@dwtc.com</strong>. Our team will contact you shortly.</span>
+                      <span>Your enquiry has been received and dispatched to <strong>jettone.uae@gmail.com</strong>. Our team will contact you shortly.</span>
                     </div>
+                  </motion.div>
+                )}
+
+                {submitError && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    className="p-4 rounded-xl bg-[#2B1215] border border-[#EF4444]/60 text-[#FCA5A5] text-xs sm:text-sm font-medium flex flex-col gap-1.5 shadow-lg"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle className="w-5 h-5 text-[#F87171] shrink-0 mt-0.5" />
+                      <span>{submitError}</span>
+                    </div>
+                    <a
+                      href={`mailto:jettone.uae@gmail.com?subject=${encodeURIComponent(
+                        `JETTONE Contact Enquiry from ${formData.name}`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email || "Not Provided"}\nCompany: ${formData.company || "Not Provided"}\n\nMessage:\n${formData.message || "No message provided"}`
+                      )}`}
+                      className="text-xs text-[#F5D327] underline hover:text-white self-start ml-7"
+                    >
+                      Send directly via your email app →
+                    </a>
                   </motion.div>
                 )}
               </AnimatePresence>
