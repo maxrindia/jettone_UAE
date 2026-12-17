@@ -155,9 +155,8 @@ export default function ContactWithGlobe({
         }
       };
 
-      // 1. Primary: Resend via Vercel Serverless Function (/api/contact)
+      // 1. Primary: Resend via /api/contact (Vercel Function & local Vite dev middleware)
       let delivered = false;
-      let fallbackReason = "";
 
       try {
         const apiRes = await fetchWithTimeout("/api/contact", {
@@ -181,14 +180,20 @@ export default function ContactWithGlobe({
           if (apiRes.ok && apiData.ok) {
             delivered = true;
           } else if (apiRes.status !== 503 && apiRes.status !== 404) {
-            fallbackReason = apiData.error || "Email dispatch failed.";
+            throw new Error(apiData.error || "Unable to send email via Resend.");
           }
         }
-      } catch {
-        // Ignore and try fallback below if /api/contact is unavailable (e.g. local Vite dev)
+      } catch (apiErr) {
+        if (
+          apiErr instanceof Error &&
+          apiErr.name !== "AbortError" &&
+          apiErr.message !== "Failed to fetch"
+        ) {
+          throw apiErr;
+        }
       }
 
-      // 2. Fallback: FormSubmit AJAX if /api/contact is not configured or unavailable
+      // 2. Fallback: FormSubmit AJAX only if /api/contact is unavailable/unconfigured
       if (!delivered) {
         const fsRes = await fetchWithTimeout(
           "https://formsubmit.co/ajax/jettone.uae@gmail.com",
@@ -218,8 +223,7 @@ export default function ContactWithGlobe({
 
         if (!fsSuccess) {
           throw new Error(
-            fallbackReason ||
-              fsData.message ||
+            fsData.message ||
               "Unable to send your enquiry right now. Please try again or email jettone.uae@gmail.com directly."
           );
         }
